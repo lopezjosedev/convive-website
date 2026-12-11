@@ -44,7 +44,7 @@ window.CONVIVE_COMUN = {
     ],
     "archivos": {
       "tablero": "tablero/tablero-convive.jpg",
-      "tableroImprimir": "tablero/tablero-convive-300.png",
+      "tableroImprimir": "tablero/tablero-convive-300.jpg",
       "instrucciones": "tablero/instrucciones-300.png",
       "instruccionesImprimir": "tablero/instrucciones-300.png"
     },
