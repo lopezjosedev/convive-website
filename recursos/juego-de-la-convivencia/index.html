@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El juego de la convivencia</title>
+<meta name="description" content="Juego cooperativo de CONVIVE para conversar en familia sobre el año escolar: dado digital y tarjetas para contar, completar, elegir e imaginar.">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+<meta name="theme-color" content="#094677">
+<link rel="canonical" href="https://sistemaconvive.com/recursos/juego-de-la-convivencia/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="CONVIVE">
+<meta property="og:title" content="El juego de la convivencia">
+<meta property="og:description" content="Gratis: un juego cooperativo para conversar en familia sobre el año escolar. Se juega desde el celular con un tablero impreso.">
+<meta property="og:url" content="https://sistemaconvive.com/recursos/juego-de-la-convivencia/">
+<meta property="og:image" content="https://sistemaconvive.com/recursos/juego-de-la-convivencia/marca/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El juego de la convivencia en el celular: dado digital y tarjeta">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="«El juego de la convivencia»: juego familiar cooperativo por ediciones (fin de año, amistades y otras), con dado digital y tarjetas sorpresa para conversar sobre los vínculos del año escolar, pensado para usar desde el celular junto a un tablero impreso. Se toca un botón, el dado gira, sale un número para mover la ficha y una tarjeta con una consigna para contar, completar, elegir o imaginar; a veces trae sorpresas para avanzar o ayudar a un compañero. Fondo claro con azul y turquesa de la marca, tipografía redondeada y tarjetas blancas con una franja de color.">
+<style>
+/* VOICE: cálida, lúdica y cuidada; un juego de mesa familiar, no un test.
+   IDEA: la caja de un juego de mesa CONVIVE: un dado y un mazo de tarjetas sobre fondo claro.
+   PICTURE: el dado grande en el centro; la tarjeta que aparece debajo.
+   COLOUR and TYPE: identidad CONVIVE: azul #094677, turquesa #1AA5A2, fondo claro con toque turquesa; Lexend (la más cercana al logo), incluida en el proyecto.
+   LAYOUT: una columna; una sola acción central por pantalla; botón principal abajo, al alcance del pulgar. */
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(fuentes/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(fuentes/lexend-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700;font-display:swap;src:url(fuentes/lexend-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--azul:#094677;--azul-o:#06304f;--agua:#1AA5A2;--agua-t:#12807d;--fondo:#F3F9F9;--papel:#fff;--tinta:#094677;--suave:#4d6f8c;--linea:#d5e6ea;--sombra:0 14px 30px rgba(9,70,119,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(130% 55% at 50% -8%,#dff2f1,var(--fondo) 62%) fixed,var(--fondo);color:var(--tinta);font:17px/1.5 Lexend,"Nunito","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--agua);outline-offset:3px;border-radius:12px}
+.pant{min-height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.logo{display:block;height:26px;width:auto}
+.btn{display:block;width:100%;min-height:58px;border:0;border-radius:18px;background:var(--azul);color:#fff;font-weight:600;font-size:19px;padding:14px 20px;box-shadow:0 6px 0 var(--azul-o);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--azul-o)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn2{display:block;width:100%;min-height:50px;border:2px solid var(--linea);border-radius:16px;background:var(--papel);color:var(--azul);font-weight:600;padding:10px 18px}
+.link{background:none;border:0;color:var(--suave);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:6px 10px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.paisaje{position:fixed;inset:auto 0 0 0;height:150px;z-index:0;pointer-events:none;opacity:.55}
+.paisaje svg{width:100%;height:100%;display:block}
+.nubes{position:fixed;inset:0 0 auto 0;height:140px;z-index:0;pointer-events:none;opacity:.8}
+.nubes svg{width:100%;height:100%}
+.pant{position:relative;z-index:1}
+body:not([data-pant=juego]):not([data-pant=cierre]) .paisaje{display:none}
+</style>
+<div class="nubes" aria-hidden="true"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMin slice"><g fill="#fff"><g transform="translate(18,70)"><circle r="16"/><circle cx="20" cy="-7" r="20"/><circle cx="42" r="14"/><rect y="0" width="42" height="14" rx="7"/></g><g transform="translate(330,46) scale(.8)"><circle r="16"/><circle cx="20" cy="-7" r="20"/><circle cx="42" r="14"/><rect y="0" width="42" height="14" rx="7"/></g></g></svg></div>
+<div class="paisaje" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice">
+<path d="M0 90 Q60 60 130 82 T260 78 T400 70 V150 H0Z" fill="#D3EEDB"/>
+<path d="M0 118 Q90 92 190 112 T400 104 V150 H0Z" fill="#BFE5CB"/>
+<g transform="translate(30,62)"><rect x="-4" y="16" width="8" height="26" rx="3" fill="#B57B52"/><circle r="17" fill="#6DBE8B"/><circle cx="-13" cy="11" r="12" fill="#5FB07C"/><circle cx="13" cy="10" r="13" fill="#83CB98"/></g>
+<g transform="translate(372,58) scale(.85)"><rect x="-4" y="16" width="8" height="26" rx="3" fill="#B57B52"/><circle r="17" fill="#6DBE8B"/><circle cx="-13" cy="11" r="12" fill="#5FB07C"/><circle cx="13" cy="10" r="13" fill="#83CB98"/></g>
+<g transform="translate(300,84) scale(.6)"><rect x="0" y="22" width="80" height="34" rx="3" fill="#FFE3D8"/><path d="M-6 24 L40 0 L86 24Z" fill="#FF7A5C"/><rect x="32" y="34" width="16" height="22" rx="8" fill="#094677"/></g>
+<g fill="#FF7A5C"><circle cx="120" cy="104" r="3"/><circle cx="214" cy="112" r="3" fill="#F2B134"/><circle cx="252" cy="100" r="3" fill="#8E7CC3"/></g>
+</svg></div>
+
+<!-- ============ BIENVENIDA ============ -->
+<style>
+#bienvenida{justify-content:space-between;gap:22px}
+.portada{text-align:center;padding-top:12px}
+.portada .logo{height:40px;margin:4px auto 0}
+.portada h1{font-size:clamp(32px,9vw,44px);line-height:1.08;margin:14px 0 0;font-weight:600;letter-spacing:.01em}
+.portada h1 span{display:block}.portada h1 .l2{color:#E8603C;font-weight:700}
+.raya{display:block;width:64px;height:6px;border-radius:9px;background:var(--azul);margin:12px auto 12px}
+
+/* Portada: dado de prueba y color */
+.portada .ilus-wrap{position:relative;width:250px;height:230px;margin:6px auto 0;display:grid;place-items:center}
+.portada .ilus-wrap::before{content:"";position:absolute;inset:6px 14px;border-radius:50%;background:radial-gradient(circle,#FFE3D8 0 52%,rgba(255,227,216,0) 72%)}
+.portada .ilus-wrap i{position:absolute;width:11px;height:11px;border-radius:3px}
+.dado-demo{position:relative;background:none;border:0;padding:0;border-radius:28%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dado-demo .dado{--t:140px}
+.dado-demo:active .dado{transform:scale(.96)}
+.pista{margin:4px 0 0;font-size:14px;font-weight:600;color:#E8603C}
+.raya{background:linear-gradient(90deg,#1AA5A2 0 33%,#F2B134 33% 66%,#E8603C 66%)!important;width:72px!important}
+.recuadro{position:relative;border-color:#FFD3C4!important;background:#fff}
+.recuadro::before{content:"“";position:absolute;top:-22px;left:16px;font-size:64px;line-height:1;color:#E8603C;font-weight:700}
+.prepara li{border-left:5px solid var(--k)!important}
+.prepara .ic{width:46px!important;height:46px!important;padding:7px;border-radius:50%;background:var(--kf)}
+.portada .sub .ed{display:inline-block;background:#E1F4F3;border:1px solid #BFE5E3;border-radius:999px;padding:4px 14px;font-size:15px;margin-bottom:8px}
+.portada .sub .lema{display:block}
+.portada .sub{color:var(--agua-t);font-weight:600;margin:0 0 16px;text-wrap:balance}
+.ilus{display:block;width:170px;height:auto;margin:10px auto 0;animation:vuela 1s ease-out both}
+@keyframes vuela{from{opacity:0;transform:translate(-14px,10px) rotate(-4deg)}to{opacity:1;transform:none}}
+.bodegon{position:relative;height:150px;margin:8px auto 6px;width:240px}
+.bodegon .carta{position:absolute;width:92px;height:124px;border-radius:14px;background:var(--papel);box-shadow:var(--sombra);top:10px}
+.bodegon .c1{left:28px;transform:rotate(-12deg);border-top:16px solid #FF7A5C;border:1px solid var(--linea);border-top-width:16px;border-top-color:#FF7A5C}
+.bodegon .c2{left:76px;transform:rotate(4deg);top:2px;border:1px solid var(--linea);border-top:16px solid #1AA5A2}
+.bodegon .dmini{position:absolute;right:4px;bottom:0;transform:rotate(14deg)}
+.texto{color:var(--suave);font-size:16px;margin:0}
+.recuadro{background:var(--papel);border:2px solid #bfe5e3;border-radius:24px;padding:18px 20px;margin:0 0 18px;color:var(--tinta);font-size:17px;line-height:1.5;box-shadow:0 8px 22px rgba(9,70,119,.08)}
+.prepara{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;text-align:left}
+.prepara li{display:flex;align-items:center;gap:14px;background:#F3F9F9;border:1px solid var(--linea);border-radius:18px;padding:12px 14px;font-size:16px;line-height:1.35;color:var(--tinta)}
+.prepara .ic{width:36px;height:36px;flex:none}
+.prepara .tx{flex:1}
+.prepara .acc{flex:none;min-height:44px;border-radius:12px;border:2px solid var(--azul);background:var(--papel);color:var(--azul);font-weight:600;font-size:15px;padding:6px 12px;text-decoration:none;display:inline-flex;align-items:center}
+.prepara .pronto{flex:none;font-size:13px;color:var(--suave);background:#eef4f6;border-radius:999px;padding:4px 10px}
+.necesitan{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;text-align:left}
+.necesitan li{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:8px 10px;color:var(--tinta)}
+</style>
+<main id="bienvenida" class="pant" aria-labelledby="t-titulo">
+  <div class="portada">
+    <a class="marca-c enlace-sitio" target="_blank" rel="noopener" aria-label="CONVIVE: ir al sitio"><img class="logo" src="marca/logo-convive.png" alt="CONVIVE" style="height:40px"><small>Recursos interactivos</small></a>
+    <div class="ilus-wrap"><i style="background:#F2B134;top:34px;left:14px;transform:rotate(20deg)"></i><i style="background:#8E7CC3;top:130px;left:2px;border-radius:50%"></i><i style="background:#1AA5A2;top:26px;right:16px;border-radius:50%"></i><i style="background:#E8603C;top:156px;right:8px;transform:rotate(-30deg)"></i><i style="background:#4A9FD8;bottom:12px;left:44px;width:8px;height:8px;border-radius:50%"></i><i style="background:#6DBE8B;bottom:20px;right:52px;transform:rotate(35deg)"></i>
+      <button class="dado-demo" id="dadoDemo" aria-label="Probá el dado digital: tocalo para tirarlo"><div class="dado" id="dadoP"></div></button></div>
+    <p class="pista" aria-live="polite" id="pista">¡Tocá el dado para probarlo!</p>
+    <h1 id="t-titulo"></h1><i class="raya" aria-hidden="true"></i>
+    <p class="sub" data-t="subtitulo"></p>
+    <p class="recuadro" data-t="bienvenida"></p>
+    <p class="texto" data-t="bienvenida2"></p>
+    <div class="principio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="13" r="5" fill="#FF7A5C"/><circle cx="28" cy="13" r="5" fill="#1AA5A2"/><circle cx="20" cy="10" r="5" fill="#F2B134"/><path d="M4 32c0-6 4-10 8-10s5 2 8 2 4-2 8-2 8 4 8 10" fill="#094677"/></svg><div><b data-t="principioTitulo"></b><span data-t="principio"></span></div></div>
+    <ol class="prepara" id="prepara"></ol>
+  </div>
+  <div>
+    <button class="btn" id="bEmpezar">Empezar a jugar</button>
+    <p class="firma"></p>
+  </div>
+</main>
+
+<!-- ============ JUEGO ============ -->
+<style>
+#juego{gap:12px}
+.barra{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:8px;min-height:56px}
+.marca-c{display:flex;flex-direction:column;align-items:center;gap:3px}
+.marca-c .logo{height:30px}
+.marca-c small{font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--agua-t);text-transform:uppercase}
+.redondo{width:48px;height:48px;border-radius:50%;background:var(--papel);border:1px solid var(--linea);color:var(--azul);font-weight:700;font-size:19px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(9,70,119,.08)}
+.redondo svg{width:22px;height:22px}
+.subbarra{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px;white-space:nowrap;background:var(--papel);border:1px solid var(--linea);color:var(--azul)}
+.chip.t{background:#E1F4F3;border-color:#BFE5E3;color:var(--agua-t)}
+.icono-btn{background:var(--papel);border:1px solid var(--linea);color:var(--azul);border-radius:12px;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px}
+.vuelta{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--suave)}
+.puntos{display:flex;gap:6px}
+.puntos i{width:12px;height:12px;border-radius:50%;border:2px solid #9fc3cf}
+.puntos i.on{background:var(--agua);border-color:var(--agua)}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--papel);border:1px solid var(--linea);border-radius:999px;padding:4px;box-shadow:0 3px 10px rgba(9,70,119,.06)}
+.modo button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--suave);font-weight:600;font-size:14.5px;padding:6px 6px;white-space:nowrap}
+.modo button[aria-pressed=true]{background:var(--azul);color:#fff}
+.modo-adulto .modo button[aria-pressed=true]{background:var(--agua-t)}
+.dado.adulto span.p{background:var(--agua-t)}
+.tag-adulto{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--agua-t);border-radius:999px;padding:4px 10px;margin-left:4px}
+.mesa{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6px 0}
+.base{position:relative;width:270px;height:270px;display:grid;place-items:center;transition:width .3s,height .3s}
+.base::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 0 60%,#E1F4F3 61% 70%,rgba(225,244,243,0) 71%)}
+.base::after{content:"";position:absolute;inset:13%;border-radius:50%;border:3px dashed #BFE5E3}
+.base .dado{position:relative;z-index:1}
+.base i{position:absolute;z-index:1;width:12px;height:12px;border-radius:4px;opacity:.9}
+.base.chica{width:118px;height:118px}
+.base.chica::after{display:none}
+.base.chica i{display:none}
+.dado{--t:150px;width:var(--t);height:var(--t);border-radius:24%;background:linear-gradient(150deg,#fff 0%,#f4f9fb 60%,#dceaf0 100%);box-shadow:inset 0 -6px 0 rgba(9,70,119,.1),var(--sombra);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:calc(var(--t) * .12);transition:width .3s,height .3s}
+.dado span{width:calc(var(--t) * .17);height:calc(var(--t) * .17);place-self:center;border-radius:50%}
+.dado span.p{background:var(--azul);box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.8)}
+.dado.chico{--t:92px}
+.dado.gira{animation:gira .8s cubic-bezier(.3,.7,.4,1)}
+@keyframes gira{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-140deg) scale(.82) translateY(-14px)}55%{transform:rotate(-260deg) scale(1.06)}80%{transform:rotate(-345deg) scale(.97)}100%{transform:rotate(-360deg) scale(1)}}
+.leyenda{text-align:center;font-size:18px;font-weight:700;min-height:28px;margin:0}
+.leyenda small{display:block;font-weight:400;color:var(--suave);font-size:15px}
+.avance{font-size:22px}
+.avance b{color:var(--agua);font-size:30px}
+.banner{background:#e1f4f3;border:1px solid #9fd9d7;color:var(--tinta);border-radius:14px;padding:10px 14px;font-size:15px;text-align:center}
+.toast{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:10px 14px;font-size:15px;text-align:center}
+.acciones{display:grid;gap:10px}
+.extras{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+.btn-brilla,.btn-llega{min-height:48px;border-radius:14px;font-weight:600;font-size:15px;padding:8px 10px;line-height:1.2}
+.btn-brilla{background:#FFF1CC;border:2px solid #F2B134;color:#7a5200}
+.btn-llega{background:var(--papel);border:2px solid var(--linea);color:var(--azul)}
+.sorpresa{width:100%;background:#FFF1CC;border:2px dashed #F2B134;border-radius:18px;padding:12px 16px;text-align:center;animation:entra .45s .15s both}
+.sorpresa b{display:block;color:#a06a00;font-size:14px;margin-bottom:2px}
+.sorpresa span{font-size:17px;font-weight:600;color:var(--tinta)}
+</style>
+<main id="juego" class="pant" hidden aria-label="Partida">
+  <div class="barra">
+    <button class="redondo" data-abre="ayuda" aria-label="Cómo se juega">?</button>
+    <a class="marca-c enlace-sitio" target="_blank" rel="noopener" aria-label="CONVIVE: ir al sitio"><img class="logo" src="marca/logo-convive.png" alt="CONVIVE"><small>Recursos interactivos</small></a>
+    <button class="redondo" data-abre="menu" aria-haspopup="dialog" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  </div>
+  <div class="subbarra"><span class="chip" data-t="edicion"></span><span class="chip t" id="turno" aria-live="polite"></span></div>
+
+  <div class="modo" id="modo" role="group" aria-label="Elegí el dado">
+    <button id="mChico" aria-pressed="true"></button>
+    <button id="mAdulto" aria-pressed="false"></button>
+  </div>
+
+  <section class="mesa">
+    <div class="base" id="base" aria-hidden="false">
+      <i style="background:#FF7A5C;top:8%;left:22%;transform:rotate(20deg)"></i>
+      <i style="background:#F2B134;top:14%;right:16%;border-radius:50%"></i>
+      <i style="background:#8E7CC3;bottom:12%;left:14%;border-radius:50%"></i>
+      <i style="background:#1AA5A2;bottom:8%;right:24%;transform:rotate(-25deg)"></i>
+      <i style="background:#4A9FD8;top:48%;left:2%;width:9px;height:9px;border-radius:50%"></i>
+      <i style="background:#6DBE8B;top:44%;right:1%;transform:rotate(40deg)"></i>
+      <div class="dado" id="dado" role="img" aria-label="Dado"></div>
+    </div>
+    <p class="leyenda" id="leyenda" aria-live="polite"></p>
+
+<!-- tarjeta -->
+<style>
+.tarjeta{width:100%;background:var(--papel);color:var(--tinta);border-radius:22px;box-shadow:var(--sombra);border:1px solid var(--linea);overflow:hidden;animation:entra .45s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes entra{from{opacity:0;transform:translateY(26px) rotate(-3deg) scale(.96)}to{opacity:1;transform:none}}
+.tarjeta .franja{height:14px;background:var(--acento,#33d1c1)}
+.tarjeta .cuerpo{padding:18px 20px 16px}
+.tipo{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--acento,#33d1c1) 22%,#fff);border-radius:999px;padding:4px 12px 4px 8px}
+.tipo svg{width:20px;height:20px;flex:none}
+.tarjeta h2{font-size:clamp(24px,6.6vw,30px);line-height:1.12;font-weight:600;margin:12px 0 8px;text-wrap:balance}
+.tarjeta p{margin:0;font-size:18px;line-height:1.5;color:#1f4d73}
+.tarjeta .pie{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #e3e9f1;padding:4px 8px}
+.tarjeta .pie .link{color:var(--suave)}
+.tarjeta .pie .link[disabled]{opacity:.45;text-decoration:none;cursor:default}
+</style>
+    <article class="tarjeta" id="tarjeta" hidden aria-live="polite">
+      <div class="franja"></div>
+      <div class="cuerpo">
+        <span class="tipo" id="tTipo"></span> <span class="tag-adulto" id="tAdulto" hidden></span>
+        <h2 id="tTitulo"></h2>
+        <p id="tConsigna"></p>
+      </div>
+    </article>
+    <div class="sorpresa" id="sorpresa" hidden role="status"><b>¡Sorpresa del dado!</b><span id="sTexto"></span></div>
+    <div id="mensaje" hidden></div>
+  </section>
+
+  <div class="acciones">
+    <button class="btn" id="bPrincipal">Tirar el dado</button>
+    <div class="extras">
+      <button class="btn-brilla" id="bBrilla">✨ Caí en un casillero que brilla</button>
+      <button class="btn-llega" id="bLlegada">🏁 ¡Llegamos!</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ CIERRE ============ -->
+<style>
+#cierre{justify-content:space-between;text-align:center;gap:20px}
+.confeti{position:relative;height:170px;margin-top:24px}
+.confeti i{position:absolute;width:64px;height:86px;border-radius:12px;background:#fff;box-shadow:var(--sombra);border:1px solid var(--linea);left:50%;top:40px;border-top:12px solid var(--c)}
+#cierre h1{font-size:clamp(30px,8.5vw,40px);line-height:1.1;font-weight:600;margin:8px 0 12px;text-wrap:balance}
+#cierre .logo{height:34px;margin:0 auto}
+.eslogan{color:var(--agua-t);font-size:15px;margin:10px 0 0}
+#cierre .pend{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:10px 14px;font-size:15px;color:var(--suave);margin:12px 0 0}
+#cierre .dato{color:var(--agua-t);font-weight:700;margin:14px 0 0}
+#cierre .acciones{gap:12px}
+</style>
+<main id="cierre" class="pant" hidden aria-labelledby="c-titulo">
+  <div>
+    <img class="grupo-cierre" src="ilustraciones/chicos-festejando.png" alt="" width="340" height="174">
+    <h1 id="c-titulo" data-t="cierreTitulo"></h1>
+    <p class="texto" data-t="cierre"></p>
+    <p class="equipo" data-t="cierrePrincipio"></p>
+    <p class="dato" id="cDato"></p>
+    <p class="pend" id="cPend" hidden></p>
+  </div>
+  <div class="acciones">
+    <button class="btn" id="bSeguir">Seguir jugando</button>
+    <button class="btn2" id="bNueva">Nueva partida</button>
+    <div style="margin-top:14px"><a class="enlace-sitio" target="_blank" rel="noopener" aria-label="CONVIVE: ir al sitio" style="display:inline-block"><img class="logo" src="marca/logo-convive.png" alt="CONVIVE"></a><p class="eslogan" data-t="eslogan"></p></div>
+    <p class="firma"></p>
+  </div>
+</main>
+
+<!-- ============ VENTANAS ============ -->
+<style>
+.velo{position:fixed;inset:0;background:rgba(6,48,79,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10;padding:0}
+.hoja{background:#fff;color:var(--tinta);width:100%;max-width:560px;max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px max(20px,env(safe-area-inset-bottom));animation:sube .25s ease-out}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+.hoja h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+.hoja h3{font-size:18px;margin:18px 0 6px}
+.hoja ol,.hoja ul{padding-left:22px;margin:0}
+.hoja li{margin:6px 0}
+.hoja .nota{background:#e9f6f5;border-radius:12px;padding:10px 12px;font-size:15px;margin-top:16px}
+.hoja .opciones{display:grid;gap:10px;margin-top:16px}
+
+.hoja .btn2.peligro{border-color:#e8b4a8}
+.img-tablero{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);margin-top:8px}
+.btn2.centro{text-align:center;text-decoration:none;display:grid;place-items:center}
+.hoja .a-nec{list-style:none;padding:0;display:grid;gap:6px}
+.a-nec li{background:#F3F9F9;border:1px solid var(--linea);border-radius:12px;padding:8px 12px;margin:0}
+.hoja .a-pasos{list-style:none;padding:0;counter-reset:p;display:grid;gap:10px}
+.a-pasos li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;margin:0;counter-increment:p}
+.a-pasos li::before{content:counter(p);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--c,var(--agua))}
+.hoja .a-tipos{list-style:none;padding:0;display:grid;gap:8px}
+.a-tipos li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin:0;font-size:15px}
+.a-tipos b{font-size:13px;font-weight:600;border:2px solid var(--k);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.a-adulto{background:#E9F6F5;border:1.5px solid #BFE5E3;border-radius:18px;padding:4px 16px 10px;margin-top:16px}
+.a-adulto li{font-size:15px}
+.grupo-brillo{display:block;width:250px;max-width:80%;height:auto;margin:0 auto 6px}
+.grupo-cierre{display:block;width:340px;max-width:96%;height:auto;margin:28px auto 6px;animation:salta .8s ease-out both}
+@keyframes salta{0%{opacity:0;transform:translateY(16px) scale(.96)}70%{transform:translateY(-4px)}100%{opacity:1;transform:none}}
+.principio{display:flex;gap:12px;align-items:center;text-align:left;background:#E1F4F3;border:2px solid #9fd9d7;border-radius:18px;padding:12px 14px;margin:18px 0 0;color:var(--tinta)}
+.principio svg{width:42px;height:42px;flex:none}
+.principio b{display:block;font-size:17px;line-height:1.25;font-weight:700;color:var(--agua-t);margin-bottom:2px}
+.principio span{display:block;font-size:15px;line-height:1.4}
+.hoja .principio{margin:6px 0 4px}
+#cierre .equipo{font-weight:600;color:var(--tinta);background:#E1F4F3;border-radius:14px;padding:10px 14px;margin:14px 0 0}
+.marca-c{text-decoration:none;color:inherit}
+.firma{text-align:center;font-size:14px;color:var(--suave);margin:14px 0 0}
+.firma a{color:var(--agua-t);font-weight:600;text-underline-offset:3px}
+.hoja-brillo{text-align:center;background:linear-gradient(180deg,#FFF6DD,#fff 55%)}
+.hoja-brillo .rayos{font-size:44px;line-height:1}
+.hoja-brillo .intro{color:#a06a00;font-weight:600;margin:4px 0 12px}
+.hoja-brillo .desafio{font-size:21px;line-height:1.35;font-weight:600;margin:0;background:#fff;border:2px solid #F2B134;border-radius:18px;padding:16px}
+@media(min-width:600px){.velo{align-items:center}.hoja{border-radius:24px}}
+</style>
+<div class="velo" id="ayuda" hidden role="dialog" aria-modal="true" aria-labelledby="a-tit">
+  <div class="hoja">
+    <h2 id="a-tit">Cómo se juega</h2>
+    <div class="principio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="13" r="5" fill="#FF7A5C"/><circle cx="28" cy="13" r="5" fill="#1AA5A2"/><circle cx="20" cy="10" r="5" fill="#F2B134"/><path d="M4 32c0-6 4-10 8-10s5 2 8 2 4-2 8-2 8 4 8 10" fill="#094677"/></svg><div><b data-t="principioTitulo"></b><span data-t="principio"></span></div></div>
+    <h3>Qué necesitan</h3><ul class="a-nec" id="aNecesitan"></ul>
+    <h3>Paso a paso</h3><ol class="a-pasos" id="aPasos"></ol>
+    <h3>Las tarjetas</h3><ul class="a-tipos" id="aTipos"></ul>
+    <div class="a-adulto"><h3>Para el adulto</h3><ul id="aOrient"></ul></div>
+    <p class="nota" data-t="aviso"></p>
+    <div class="opciones">
+      <a class="btn2 centro" id="descInstr" download>Descargar las instrucciones</a>
+      <button class="btn" data-cierra>Entendido</button>
+    </div>
+  </div>
+</div>
+<div class="velo" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="m-tit">
+  <div class="hoja">
+    <h2 id="m-tit">Menú</h2>
+    <div class="opciones">
+      <button class="btn2" data-abre="ayuda">Cómo se juega</button>
+      <button class="btn2" data-abre="verTablero">Ver el tablero</button>
+      <button class="btn2" id="bTerminar">Terminar el juego</button>
+      <button class="btn2 peligro" id="bReiniciar">Empezar de nuevo</button>
+      <button class="btn" data-cierra>Volver al juego</button>
+    </div>
+  </div>
+</div>
+<div class="velo" id="verTablero" hidden role="dialog" aria-modal="true" aria-labelledby="vt-tit">
+  <div class="hoja">
+    <h2 id="vt-tit">El tablero</h2>
+    <p>Imprimilo en una hoja A4 horizontal. En el celular, mantené apretada la imagen para guardarla.</p>
+    <img id="imgTablero" class="img-tablero" alt="El juego de la convivencia: tablero con un camino de 35 casillas por la escuela, de INICIO a LLEGADA, con escaleras y casillas que brillan." loading="lazy">
+    <div class="opciones">
+      <a class="btn2 centro" id="descTablero" download>Descargar el tablero</a>
+      <button class="btn" data-cierra>Volver</button>
+    </div>
+  </div>
+</div>
+<div class="velo" id="brillo" hidden role="dialog" aria-modal="true" aria-labelledby="bTitulo">
+  <div class="hoja hoja-brillo">
+    <img class="grupo-brillo" src="ilustraciones/chicos-abrazados.png" alt="" width="250" height="95">
+    <h2 id="bTitulo"></h2>
+    <p class="intro" id="bIntro"></p>
+    <p class="desafio" id="bDesafio"></p>
+    <p class="nota" id="bCierre"></p>
+    <div class="opciones"><button class="btn" data-cierra>¡Listo, avanzamos!</button></div>
+  </div>
+</div>
+<div class="velo" id="confirmar" hidden role="dialog" aria-modal="true" aria-labelledby="r-tit">
+  <div class="hoja">
+    <h2 id="r-tit">¿Empezar una partida nueva?</h2>
+    <p>Se vuelve al inicio y las tarjetas se mezclan otra vez. No se guarda nada de esta partida.</p>
+    <div class="opciones">
+      <button class="btn" id="bConfirmar">Sí, empezar de nuevo</button>
+      <button class="btn2" data-cierra>Seguir con esta partida</button>
+    </div>
+  </div>
+</div>
+
+<script src="contenido-comun.js"></script>
+<script src="ediciones/indice.js"></script>
+<script src="motor.js"></script>
+<script>
+function arrancar() {
+const C = window.CONVIVE_CONTENIDO, T = C.textos;
+const motor = ConviveMotor.crearMotor(C);                       // dado para chicos
+const CA = Object.assign({}, C, { tarjetas: C.tarjetas.filter(t => t.consignaAdulto)
+  .map(t => Object.assign({}, t, { consigna: t.consignaAdulto })) });
+const motorA = ConviveMotor.crearMotor(CA);                     // dado para adultos
+let modo = 'chico', actual = motor;
+const turnos = () => motor.estado().turnos + motorA.estado().turnos;
+const $ = id => document.getElementById(id);
+const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+const colorDe = Object.fromEntries(C.dimensiones.map(d => [d.id, d.color]));
+const CARAS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const ICONOS = {
+  contar:'<path d="M4 5h16v10H9l-5 4z"/>',
+  completar:'<path d="M4 7h16M4 12h10M4 17h6"/><circle cx="18" cy="17" r="1.4"/>',
+  elegir:'<circle cx="12" cy="12" r="8"/><path d="M8 12l3 3 5-6"/>',
+  imaginar:'<path d="M12 3l2.2 5.6L20 9.4l-4.5 3.8L17 19l-5-3.2L7 19l1.5-5.8L4 9.4l5.8-.8z"/>',
+  dibujar:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/>',
+  mostrar:'<circle cx="12" cy="5" r="2.2"/><path d="M5 10l7 1 7-1M12 11v5l-4 5M12 16l4 5"/>'
+};
+
+const ICONOS_PREP = {
+  tablero: '<rect x="3" y="8" width="34" height="24" rx="4" fill="#fff" stroke="#094677" stroke-width="2.5"/><path d="M8 26 Q14 14 20 20 T32 14" fill="none" stroke="#1AA5A2" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="14" r="3" fill="#F2B134"/>',
+  fichas: '<circle cx="13" cy="24" r="8" fill="#FF7A5C"/><circle cx="27" cy="24" r="8" fill="#1AA5A2"/><circle cx="20" cy="13" r="7" fill="#F2B134"/>',
+  celular: '<rect x="11" y="3" width="18" height="34" rx="4" fill="#094677"/><rect x="14" y="8" width="12" height="12" rx="3" fill="#fff"/><circle cx="17" cy="11" r="1.4" fill="#094677"/><circle cx="23" cy="17" r="1.4" fill="#094677"/><circle cx="20" cy="14" r="1.4" fill="#094677"/>',
+  instrucciones: '<rect x="8" y="4" width="24" height="32" rx="4" fill="#fff" stroke="#094677" stroke-width="2.5"/><circle cx="14" cy="13" r="2.4" fill="#1AA5A2"/><path d="M19 13h8" stroke="#094677" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="21" r="2.4" fill="#FF7A5C"/><path d="M19 21h8" stroke="#094677" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="29" r="2.4" fill="#F2B134"/><path d="M19 29h6" stroke="#094677" stroke-width="2.5" stroke-linecap="round"/>'
+};
+let fase = 'bienvenida', animando = false;
+
+/* ---- textos ---- */
+document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[el.dataset.t] || ''; });
+{ const sub = document.querySelector('.portada .sub'); sub.textContent = '';
+  const ed = document.createElement('span'); ed.className = 'ed'; ed.textContent = T.edicion || ''; sub.appendChild(ed);
+  if (T.lema) { const l = document.createElement('span'); l.className = 'lema'; l.textContent = T.lema; sub.appendChild(l); } }
+const pt = T.tituloPartes || [T.titulo];
+$('t-titulo').innerHTML = pt.map((p, i) => `<span class="${i ? 'l2' : ''}"></span>`).join('');
+$('t-titulo').querySelectorAll('span').forEach((s, i) => s.textContent = pt[i]);
+const lista = (ul, arr) => { ul.innerHTML = ''; arr.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); }); };
+(T.preparacion || []).forEach(p => {
+  const li = document.createElement('li'), tx = document.createElement('span');
+  if (ICONOS_PREP[p.icono]) li.insertAdjacentHTML('beforeend', `<svg class="ic" viewBox="0 0 40 40" aria-hidden="true">${ICONOS_PREP[p.icono]}</svg>`);
+  tx.className = 'tx'; tx.textContent = p.texto; li.appendChild(tx);
+  const url = p.accion && (T.archivos || {})[p.accion];
+  if (p.accion === 'tablero' && url) {
+    const b = document.createElement('button'); b.className = 'acc'; b.dataset.abre = 'verTablero'; b.textContent = T.botones.tablero; li.appendChild(b);
+  } else if (p.accion === 'instrucciones' && url) {
+    const b = document.createElement('button'); b.className = 'acc'; b.dataset.abre = 'ayuda'; b.textContent = T.botones.instrucciones; li.appendChild(b);
+  } else if (url) {
+    const a = document.createElement('a'); a.className = 'acc'; a.href = url; a.download = ''; a.textContent = T.botones[p.accion]; li.appendChild(a);
+  } else if (p.accion === 'instrucciones') {
+    const b = document.createElement('button'); b.className = 'acc'; b.dataset.abre = 'ayuda'; b.textContent = T.botones.instrucciones; li.appendChild(b);
+  } else if (p.accion) {
+    const s = document.createElement('span'); s.className = 'pronto'; s.textContent = T.botones.pronto; li.appendChild(s);
+  }
+  const kc={tablero:['#1AA5A2','#DDF3F2'],fichas:['#E8603C','#FFE3D8'],celular:['#4A9FD8','#DCEDFA'],instrucciones:['#F2B134','#FFF1CC']}[p.icono]||['#1AA5A2','#DDF3F2']; li.style.setProperty('--k',kc[0]); li.style.setProperty('--kf',kc[1]);
+  $('prepara').appendChild(li);
+});
+lista($('aNecesitan'), T.necesitan);
+{ const col = ['#094677','#1AA5A2','#4A9FD8','#8E7CC3','#FF7A5C','#FF7A5C','#F2B134','#6DBE8B'];
+  $('aPasos').innerHTML = ''; (T.comoSeJuega || []).forEach((t, i) => { const li = document.createElement('li'); li.style.setProperty('--c', col[i % col.length]); const s = document.createElement('span'); s.textContent = t; li.appendChild(s); $('aPasos').appendChild(li); });
+  const kc = C.coloresTipo || {};
+  const desc = C.tiposDescripcion || window.CONVIVE_COMUN.tiposDescripcion || {};
+  $('aTipos').innerHTML = ''; Object.keys(desc).forEach(k => { const li = document.createElement('li'); li.style.setProperty('--k', kc[k] || '#1AA5A2'); const b = document.createElement('b'); b.textContent = C.tipos[k] || k; li.appendChild(b); li.append(desc[k]); $('aTipos').appendChild(li); }); } lista($('aOrient'), T.orientaciones);
+
+/* ---- dado ---- */
+function cara(el, n) {
+  const on = CARAS[n] || [];
+  el.innerHTML = Array.from({length: 9}, (_, i) => `<span class="${on.includes(i) ? 'p' : ''}"></span>`).join('');
+}
+
+
+
+/* ---- pantallas ---- */
+function mostrar(id) {
+  ['bienvenida','juego','cierre'].forEach(p => $(p).hidden = p !== id);
+  document.body.dataset.pant = id;
+  window.scrollTo(0, 0);
+}
+
+function pintarProgreso() {
+  const n = turnos();
+  $('turno').textContent = `Turno ${fase === 'resultado' ? n : n + 1}`;
+}
+
+function aviso(texto) {
+  const m = $('mensaje');
+  m.className = 'toast'; m.textContent = texto; m.hidden = !texto;
+}
+
+function listo(msg) {
+  fase = 'listo';
+  $('dado').classList.remove('chico'); $('base').classList.remove('chica');
+  if (!actual.estado().dado) cara($('dado'), 6);
+  $('tarjeta').hidden = true; $('sorpresa').hidden = true;
+  $('leyenda').innerHTML = '¿Quién tira?<small>Elegí el dado y pasale el celular a quien le toca.</small>';
+  aviso(msg || '');
+  $('bPrincipal').textContent = 'Tirar el dado'; $('bPrincipal').disabled = false;
+  pintarProgreso();
+}
+
+function tirar() {
+  if (animando) return;                       // bloquea tiradas simultáneas
+  actual = modo === 'adulto' ? motorA : motor;
+  const r = actual.tirar();
+  if (!r) { if (modo === 'adulto') { aviso(T.agotadoAdulto); return; } irCierre(); return; }
+  animando = true; fase = 'tirando';
+  $('bPrincipal').disabled = true; $('bPrincipal').textContent = 'Tirando…';
+  $('tarjeta').hidden = true; $('sorpresa').hidden = true; aviso('');
+  $('leyenda').textContent = '';
+  const d = $('dado');
+  const fin = () => { clearInterval(iv); d.classList.remove('gira'); cara(d, r.dado); animando = false; if (fase === 'tirando') resultado(true); };
+  let iv;
+  if (reducido.matches) { fin(); return; }
+  d.classList.remove('gira'); void d.offsetWidth; d.classList.add('gira');
+  iv = setInterval(() => cara(d, 1 + Math.floor(Math.random() * 6)), 85);  // solo visual
+  setTimeout(fin, 800);
+}
+
+function resultado(nueva) {
+  fase = 'resultado';
+  const e = actual.estado(), t = e.tarjeta;
+  $('tarjeta').classList.toggle('adulto', actual === motorA);
+  $('tAdulto').hidden = actual !== motorA;
+  $('dado').classList.add('chico'); $('base').classList.add('chica');
+  $('dado').setAttribute('aria-label', `Dado: ${e.dado}`);
+  $('leyenda').innerHTML = `<span class="avance">Avanzá <b>${e.dado}</b> ${e.dado === 1 ? 'casilla' : 'casillas'}</span>`;
+  const card = $('tarjeta');
+  card.style.setProperty('--acento', (C.coloresTipo || {})[t.tipo] || '#1AA5A2');
+  $('tTipo').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONOS[t.tipo] || ''}</svg>`;
+  $('tTipo').append(C.tipos[t.tipo] || '');
+  $('tTitulo').textContent = t.titulo;
+  $('tConsigna').textContent = t.consigna;
+  if (nueva) { card.hidden = true; void card.offsetWidth; }
+  card.hidden = false;
+  aviso('');
+  $('sorpresa').hidden = !e.sorpresa;
+  if (e.sorpresa) $('sTexto').textContent = e.sorpresa.texto;
+  $('bPrincipal').disabled = false;
+  $('bPrincipal').textContent = 'Siguiente turno';
+  pintarProgreso();
+}
+
+function avanzar(msg) {
+  if (!motor.quedanTarjetas()) { aviso(T.agotado); irCierre(); return; }
+  listo(msg);
+}
+
+function brilla() {
+  const cc = C.casilleroConvivencia, d = motor.desafio();
+  $('bTitulo').textContent = cc.titulo;
+  $('bIntro').textContent = cc.intro;
+  $('bDesafio').textContent = d ? d.texto : '';
+  $('bCierre').textContent = cc.cierre;
+  abrir('brillo');
+}
+
+function irCierre() {
+  const e = Object.assign({}, motor.estado(), { turnos: turnos() }), quedan = motor.quedanTarjetas();
+  fase = 'cierre';
+  const pendientes = quedan && e.turnos > 0 && e.propuestas < C.dimensiones.length;
+  $('cPend').hidden = !pendientes; $('cPend').textContent = pendientes ? T.temasPendientes : '';
+  $('cDato').textContent = e.turnos === 0 ? '' : quedan
+    ? `Jugamos ${e.turnos} ${e.turnos === 1 ? "turno" : "turnos"} juntos.`
+    : `${T.agotado} Jugamos ${e.turnos} turnos juntos.`;
+  $('bSeguir').hidden = !quedan || e.turnos === 0;
+  $('bNueva').className = $('bSeguir').hidden ? 'btn' : 'btn2';
+  mostrar('cierre');
+}
+
+function nueva() { motor.reiniciar(); motorA.reiniciar(); actual = motor; elegirModo('chico'); cerrarVentanas(); mostrar('juego'); listo(); }
+
+function elegirModo(m) {
+  modo = m;
+  $('mChico').setAttribute('aria-pressed', m === 'chico');
+  $('mAdulto').setAttribute('aria-pressed', m === 'adulto');
+  $('dado').classList.toggle('adulto', m === 'adulto');
+  $('juego').classList.toggle('modo-adulto', m === 'adulto');
+}
+$('mChico').textContent = (T.modoChico || 'Dado para chicos');
+$('mAdulto').textContent = (T.modoAdulto || 'Dado para adultos');
+$('tAdulto').textContent = T.versionAdulto || 'Versión adultos';
+$('mChico').onclick = () => elegirModo('chico');
+$('mAdulto').onclick = () => elegirModo('adulto');
+if (!CA.tarjetas.length) $('modo').hidden = true;
+
+/* ---- ventanas ---- */
+let ultimoFoco = null;
+function abrir(id) {
+  cerrarVentanas(true);
+  ultimoFoco = ultimoFoco || document.activeElement;
+  $(id).hidden = false;
+  ($(id).querySelector('.btn2,.btn') || $(id)).focus();
+}
+function cerrarVentanas(silencio) {
+  document.querySelectorAll('.velo').forEach(v => v.hidden = true);
+  if (!silencio && ultimoFoco) { ultimoFoco.focus(); ultimoFoco = null; }
+}
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('[data-abre]'); if (a) { abrir(a.dataset.abre); return; }
+  if (ev.target.closest('[data-cierra]') || ev.target.classList.contains('velo')) cerrarVentanas();
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrarVentanas(); });
+
+/* ---- botones ---- */
+{ const dp = $('dadoP'); let girando = false; cara(dp, 5);
+  $('dadoDemo').onclick = () => {
+    if (girando) return; girando = true;
+    const n = ConviveMotor.enteroUniforme(6) + 1;
+    const fin = () => { clearInterval(iv); dp.classList.remove('gira'); cara(dp, n); girando = false; $('pista').textContent = `¡Salió ${n}! Tocalo otra vez o empezá a jugar.`; };
+    let iv; if (reducido.matches) { fin(); return; }
+    dp.classList.remove('gira'); void dp.offsetWidth; dp.classList.add('gira');
+    iv = setInterval(() => cara(dp, 1 + Math.floor(Math.random() * 6)), 85); setTimeout(fin, 800);
+  }; }
+$('bEmpezar').onclick = () => { mostrar('juego'); listo(); $('bPrincipal').focus(); };
+$('bPrincipal').onclick = () => { if (fase === 'listo') tirar(); else if (fase === 'resultado') avanzar(); };
+$('bBrilla').onclick = brilla;
+{ const E = T.enlaces || {};
+  document.querySelectorAll('.enlace-sitio').forEach(a => { if (E.sitio) a.href = E.sitio; });
+  document.querySelectorAll('.firma').forEach(p => { p.textContent = (T.firma || '') + ' · ';
+    const a = document.createElement('a'); a.href = E.recursos || E.sitio || '#'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T.conoceMas || 'Conocé más'; p.appendChild(a); }); }
+if ((T.archivos || {}).instrucciones) $('descInstr').href = T.archivos.instruccionesImprimir || T.archivos.instrucciones; else $('descInstr').hidden = true;
+if ((T.archivos || {}).tablero) { $('imgTablero').src = T.archivos.tablero; $('descTablero').href = T.archivos.tableroImprimir || T.archivos.tablero; }
+$('bLlegada').onclick = () => { ultimoFoco = null; irCierre(); };
+$('bTerminar').onclick = () => { cerrarVentanas(true); ultimoFoco = null; irCierre(); };
+$('bReiniciar').onclick = () => {
+  if (turnos() > 0) abrir('confirmar'); else nueva();
+};
+$('bConfirmar').onclick = () => { ultimoFoco = null; nueva(); };
+$('bSeguir').onclick = () => { mostrar('juego'); listo(); };
+$('bNueva').onclick = () => { ultimoFoco = null; nueva(); };
+}
+
+/* ---- Ediciones: carga la del enlace (#id) o la activa, y la combina con lo común ---- */
+{
+const I = window.CONVIVE_INDICE;
+const pedida = decodeURIComponent((location.hash || '').slice(1));
+const ed = I.ediciones.find(e => e.id === pedida) || I.ediciones.find(e => e.id === I.activa) || I.ediciones[0];
+function combinar(id) {
+  const B = window.CONVIVE_COMUN, E = window.CONVIVE_EDICIONES[id];
+  const textos = Object.assign({}, B.textos, E.textos || {});
+  textos.edicion = E.nombre; textos.lema = E.lema || '';
+  textos.subtitulo = E.lema ? `${E.nombre} · ${E.lema}` : E.nombre;
+  return {
+    edicion: E.id, textos,
+    tipos: Object.assign({}, B.tipos, E.tipos || {}),
+    coloresTipo: Object.assign({}, B.coloresTipo, E.coloresTipo || {}),
+    tiposDescripcion: Object.assign({}, B.tiposDescripcion, E.tiposDescripcion || {}),
+    probabilidadSorpresa: E.probabilidadSorpresa ?? B.probabilidadSorpresa,
+    sorpresas: E.sorpresas || B.sorpresas,
+    casilleroConvivencia: Object.assign({}, B.casilleroConvivencia, E.casilleroConvivencia || {}, { desafios: E.desafios || [] }),
+    dimensiones: E.dimensiones || B.dimensiones,
+    tarjetas: E.tarjetas || []
+  };
+}
+const s = document.createElement('script');
+s.src = ed.archivo;
+s.onload = () => { window.CONVIVE_CONTENIDO = combinar(ed.id); arrancar(); };
+s.onerror = () => { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px">No se pudo cargar la edición del juego.</p>'); };
+document.head.appendChild(s);
+addEventListener('hashchange', () => location.reload());
+}
+</script>
+</body>
